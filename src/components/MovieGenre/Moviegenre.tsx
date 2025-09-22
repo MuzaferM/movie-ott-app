@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/promise-function-async */
 import './Moviegenre.css';
 import React from 'react';
 import { NavigationBar } from '../NavigationBar/NavigationBar';
@@ -38,7 +37,6 @@ const MovieGenre = () => {
                 className={`moviegenre-link ${
                   index % 2 === 0 ? 'even' : 'odd'
                 }`}
-                // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
                 to={`/genre/${genre.id}`}
               >
                 {genre.name}

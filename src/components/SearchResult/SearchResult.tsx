@@ -28,10 +28,8 @@ export const SearchResult = () => {
 
   React.useEffect(() => {
     fetch(
-      // eslint-disable-next-line @typescript-eslint/no-base-to-string, @typescript-eslint/restrict-template-expressions
       `https://api.themoviedb.org/3/search/multi?query=${searchQuery}&api_key=${apiKey}`,
     )
-      // eslint-disable-next-line @typescript-eslint/promise-function-async
       .then((response) => response.json())
       .then((data) => {
         setResults(data.results);
@@ -41,7 +39,6 @@ export const SearchResult = () => {
       });
   }, [searchQuery, results, apiKey]);
 
-  // console.log(results);
 
   localStorage.setItem('searchInput', JSON.stringify(searchQuery));
 
@@ -85,7 +82,6 @@ export const SearchResult = () => {
               id={result.id}
               className="movie-cards"
               poster={`${'https://www.themoviedb.org/t/p/w355_and_h200_multi_faces'}${
-                // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
                 result.poster_path
               }`}
               title={
@@ -110,7 +106,6 @@ export const SearchResult = () => {
               id={result.id}
               className="movie-cards"
               poster={`${'https://image.tmdb.org/t/p/w500'}${
-                // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
                 result.poster_path
               }`}
               title={

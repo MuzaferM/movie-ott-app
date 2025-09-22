@@ -11,7 +11,6 @@ const TVGenre = () => {
     fetch(
       `https://api.themoviedb.org/3/genre/tv/list?api_key=0ddfe6bb88aaddb93e21726fd865a9dd&language=en-US`,
     )
-      // eslint-disable-next-line @typescript-eslint/promise-function-async
       .then((response) => response.json())
       .then((data) => {
         setSeries(data.genres);
@@ -35,7 +34,6 @@ const TVGenre = () => {
               <Link
                 key={index}
                 className={`tvgenre-link ${index % 2 === 0 ? 'even' : 'odd'}`}
-                // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
                 to={`/serie/${serie.id}`}
               >
                 {serie.name}

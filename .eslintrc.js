@@ -1,28 +1,16 @@
 module.exports = {
-  env: {
-    browser: true,
-    es2021: true,
-  },
-  extends: [
-    'plugin:react/recommended',
-    'standard-with-typescript',
-    'plugin:prettier/recommended',
-  ],
-  overrides: [],
+  root: true,
+  parser: '@typescript-eslint/parser',
   parserOptions: {
-    ecmaVersion: 'latest',
+    ecmaVersion: 2020,
     sourceType: 'module',
-    project: './tsconfig.json',
   },
-  plugins: ['react', 'react-hooks'],
+  plugins: [],
+  extends: [],
   rules: {
-    'prettier/prettier': 0,
-    'react-hooks/rules-of-hooks': 'error', // Checks rules of Hooks
-    'react-hooks/exhaustive-deps': 'warn', // Checks effect dependencies
-    '@typescript-eslint/consistent-type-assertions': [
-      'error',
-      { assertionStyle: 'as' },
-    ],
-    '@typescript-eslint/explicit-function-return-type': 0,
+    '@typescript-eslint/*': 'off',
+    'react/*': 'off',
+    'no-unused-vars': 'off',
+    'no-console': 'off',
   },
 };

@@ -17,7 +17,6 @@ export const BookmarksPage = () => {
     );
     setBookmarkedMovies(bookmarkedMovies);
   }, []);
-  console.log(bookmarkedMovies);
 
   return (
     <div className="bookmarkPage-container">
@@ -32,7 +31,6 @@ export const BookmarksPage = () => {
         </div>
         <div className="bookmarkPage-container__moviecard-container">
           {bookmarkedMovies.map((movie) => (
-            // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
             <div key={movie.id} id={`bookmark-${movie.id}`}>
               {/* map over the bookmarkedMovies array and create a MovieCard component for
           each item in the array */}

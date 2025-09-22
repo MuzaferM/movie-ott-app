@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
 import React from 'react';
 import './MovieTray.css';
 import { Carousel } from 'react-responsive-carousel';
@@ -21,7 +20,7 @@ export const MovieTray = () => {
         setMovies(results);
       })
       .catch((error) => {
-        console.log(error);
+        console.error(error);
       });
   }, []);
 
@@ -39,7 +38,6 @@ export const MovieTray = () => {
               {...movie}
               className="movie-cards-carousel"
               genre="movies"
-              // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
               poster={`https://www.themoviedb.org/t/p/w355_and_h200_multi_faces/${movie.poster_path}`}
               title={movie.title}
               category={'Movie'}

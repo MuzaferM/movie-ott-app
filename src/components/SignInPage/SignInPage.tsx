@@ -3,6 +3,8 @@ import { Button } from '../Button/Button';
 import { InputTextField } from '../InputTextField/InputTextField';
 import { useNavigate } from 'react-router-dom';
 import './SignInPage.css';
+import { signInWithEmailAndPassword, User } from 'firebase/auth';
+import { auth } from '../../firebase';
 
 export const SignInPage = () => {
   const [email, setEmail] = React.useState('');
@@ -19,36 +21,46 @@ export const SignInPage = () => {
     setPassword(event.target.value);
   }
 
-  function handleSignInClick() {
+  async function handleSignInClick () {
     setSignInError('');
     // Make API call to sign in the user
-    fetch('https://sea-turtle-app-ccc3d.ondigitalocean.app/api/auth/local', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        identifier: email,
-        password: password,
-      }),
-    })
-      .then((response) => {
-        if (response.ok) {
-          // Handle successful sign in
-          void response.json().then((data) => {
-            localStorage.setItem('userdata', JSON.stringify(data));
-            navigate('home');
-            console.log(response);
-            console.log('User signed in successfully');
-          });
-        } else {
-          // Handle sign in error
-          setSignInError('Invalid credentials');
-        }
-      })
-      .catch((error) => {
-        console.log('Error signing in: ', error);
-      });
+    // fetch('https://sea-turtle-app-ccc3d.ondigitalocean.app/api/auth/local', {
+    //   method: 'POST',
+    //   headers: {
+    //     'Content-Type': 'application/json',
+    //   },
+    //   body: JSON.stringify({
+    //     identifier: email,
+    //     password: password,
+    //   }),
+    // })
+    //   .then((response) => {
+    //     if (response.ok) {
+    //       // Handle successful sign in
+    //       void response.json().then((data) => {
+    //         localStorage.setItem('userdata', JSON.stringify(data));
+    //         navigate('home');
+    //       });
+    //     } else {
+    //       // Handle sign in error
+    //       setSignInError('Invalid credentials');
+    //     }
+    //   })
+    //   .catch((error) => {
+    //     console.error('Error signing in: ', error);
+    //   });
+        try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user: User = userCredential.user;
+
+      localStorage.setItem("userdata", JSON.stringify(user));
+      console.log("✅ User signed in:", user);
+
+      navigate("/home");
+    } catch (err: any) {
+      console.error("❌ Login failed:", err.message);
+      setSignInError("Invalid email or password");
+    }
   }
 
   const handleSignUpClick = () => {

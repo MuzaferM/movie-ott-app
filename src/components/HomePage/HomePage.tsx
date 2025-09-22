@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
-/* eslint-disable react-hooks/exhaustive-deps */
 import React from 'react';
 import { NavigationBar } from '../NavigationBar/NavigationBar';
 import BookmarkIcon from '../MovieCards/assets/BookmarkIcon.svg';
@@ -18,7 +16,6 @@ export const HomePage = () => {
   const totalPages = 5; // total number of pages is set to 5
 
   const navigate = useNavigate();
-  // console.log(userData);
 
   // check if the user is logged in otherwise redirect the user to sign-in page
   React.useEffect(() => {
@@ -32,7 +29,6 @@ export const HomePage = () => {
       .get(
         ` https://api.themoviedb.org/3/movie/popular?api_key=${apiKey}&language=en-US&page=${page}`,
       )
-      // eslint-disable-next-line @typescript-eslint/naming-convention
       .then(({ data: { results } }) => {
         setPopulourMovies(results);
       })
@@ -76,13 +72,11 @@ export const HomePage = () => {
         </div>
         <div className="popular-moviecard-container">
           {populourMovies.map((movie: any) => (
-            // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
             <div key={movie.id}>
               <MovieCards
                 {...movie}
                 className="movie-cards"
                 genre="movies"
-                // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
                 poster={`https://www.themoviedb.org/t/p/w355_and_h200_multi_faces/${movie.poster_path}`}
                 title={movie.title}
                 BookmarkIcon={BookmarkIcon}

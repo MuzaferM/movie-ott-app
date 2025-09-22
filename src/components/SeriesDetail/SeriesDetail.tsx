@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
-/* eslint-disable @typescript-eslint/promise-function-async */
 import './SeriesDetail.css';
 import React from 'react';
 import { NavigationBar } from '../NavigationBar/NavigationBar';
@@ -12,7 +10,6 @@ const SeriesDetails = () => {
   const [seriescastDetails, setSeriesCastDetails] = React.useState([]);
   React.useEffect(() => {
     fetch(
-      // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
       `https://api.themoviedb.org/3/tv/${tvseriesId}?api_key=0ddfe6bb88aaddb93e21726fd865a9dd&language=en-US`,
     )
       .then((response) => response.json())

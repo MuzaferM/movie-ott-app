@@ -1,16 +1,17 @@
-/* eslint-disable @typescript-eslint/no-misused-promises */
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../Button/Button';
 import { InputTextField } from '../InputTextField/InputTextField';
 import './Signup.css';
+import { createUserWithEmailAndPassword, updateProfile, User } from 'firebase/auth';
+import { auth } from '../../firebase';
 
 const SignUp = () => {
   const [name, setName] = React.useState('');
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [confirmPassword, setConfirmPassword] = React.useState('');
-  const [passwordMatch, setPasswordMatch] = React.useState('');
+  const [error, setError] = React.useState('');
   const navigate = useNavigate();
 
   const handleName = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -55,46 +56,61 @@ const SignUp = () => {
   const handleRegister = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
 
-    // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
     if (!name && !email && !password) {
       alert('Please fill in all required fields.');
       return;
     }
 
     if (password !== confirmPassword) {
-      setPasswordMatch('Password does not match');
+      setError('Password does not match');
       return;
     }
 
-    const response = await fetch(
-      'https://sea-turtle-app-ccc3d.ondigitalocean.app/api/auth/local/register',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+    // const response = await fetch(
+    //   'https://sea-turtle-app-ccc3d.ondigitalocean.app/api/auth/local/register',
+    //   {
+    //     method: 'POST',
+    //     headers: {
+    //       'Content-Type': 'application/json',
+    //     },
 
-        body: JSON.stringify({
-          username: name,
-          password,
-          email,
-        }),
-      },
-    );
+    //     body: JSON.stringify({
+    //       username: name,
+    //       password,
+    //       email,
+    //     }),
+    //   },
+    // );
 
-    const data = await response.json();
-    console.log(data);
+    // const data = await response.json();
 
-    // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-    if (!name || !email || !password) {
-      alert(data.error.message);
-      return;
+    // if (!name || !email || !password) {
+    //   alert(data.error.message);
+    //   return;
+    // }
+
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const user: User = userCredential.user;
+
+ await updateProfile(user, {
+        displayName: name,
+      });
+
+      // Save user in localStorage
+      localStorage.setItem("userdata", JSON.stringify({
+        uid: user.uid,
+        email: user.email,
+        name: user.displayName,
+      }));
+      console.log("✅ User registered:", user);
+
+      navigate("/");
+    } catch (err: any) {
+      console.error("❌ Signup failed:", err.message);
+      setError(err.message);
     }
-
-    if (response.ok) {
-      alert('Registered successfully');
-      navigate('/');
-    }
+    
   };
 
   return (
@@ -136,7 +152,7 @@ const SignUp = () => {
           placeholder="Confirm Password"
           className="inputtext-data"
           type="password"
-          error={passwordMatch}
+          error={error}
         />
 
         <div className="register-btn">

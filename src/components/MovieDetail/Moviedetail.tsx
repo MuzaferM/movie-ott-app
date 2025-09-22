@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable @typescript-eslint/promise-function-async */
 import './Moviedetail.css';
 import React from 'react';
 import { NavigationBar } from '../NavigationBar/NavigationBar';
@@ -18,7 +15,6 @@ const MovieDetails = () => {
   // fetch moviedetails and cast details
   React.useEffect(() => {
     fetch(
-      // eslint-disable-next-line @typescript-eslint/restrict-template-expressions
       `https://api.themoviedb.org/3/movie/${movieId}?api_key=${apiKey}&language=en-US`,
     )
       .then((response) => response.json())

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
 import React from 'react';
 import './MovieCards.scss';
 import MovieCardIcon from './assets/MovieCardIcon.svg';
@@ -41,7 +40,6 @@ export const MovieCards = ({
     // checks whether the id property of an element in the bookmarks
     // array matches the id variable passed into the component.
   });
-  // console.log(isBookmarked);
 
   function handleBookmarkIconClick() {
     setIsBookmarked(!isBookmarked);
@@ -72,7 +70,6 @@ export const MovieCards = ({
       const bookmarkedItem = document.getElementById(`bookmark-${id}`);
       // If the bookmarked item exists in the UI, remove it from the DOM
 
-      // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
       if (bookmarkedItem) {
         bookmarkedItem.remove();
       }

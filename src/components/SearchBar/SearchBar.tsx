@@ -1,11 +1,9 @@
-/* eslint-disable @typescript-eslint/strict-boolean-expressions */
 import React from 'react';
 import { Button } from '../Button/Button';
 import { InputTextField } from '../InputTextField/InputTextField';
 import searchIcon from './searchIcon.svg';
 import './SearchBar.css';
 import { useNavigate } from 'react-router-dom';
-// import { SearchResults } from '../SearchResults/SearchResults';
 
 interface SearchBarInterface {
   label?: string;
