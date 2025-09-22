@@ -103,8 +103,6 @@ const SignUp = () => {
         email: user.email,
         name: user.displayName,
       }));
-      console.log("✅ User registered:", user);
-
       navigate("/");
     } catch (err: any) {
       console.error("❌ Signup failed:", err.message);

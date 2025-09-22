@@ -54,8 +54,6 @@ export const SignInPage = () => {
       const user: User = userCredential.user;
 
       localStorage.setItem("userdata", JSON.stringify(user));
-      console.log("✅ User signed in:", user);
-
       navigate("/home");
     } catch (err: any) {
       console.error("❌ Login failed:", err.message);
